@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Science Jigsaw Quiz</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(45deg, green, yellow);
+}
+#puzzle {
+    width: 300px;
+    height: 300px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+}
+.piece {
+    width: 60px;
+    height: 60px;
+    background-image: url('https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=600');
+    background-size: 300px 300px;
+    opacity: 0;
+}
+#questionBox {
+    margin-top: 20px;
+}
+button {
+    padding: 10px 20px;
+    margin: 5px;
+}
+</style>
+</head>
+<body>
+<h1>Computer Science Jigsaw Quiz</h1>
+<div id="puzzle"></div>
+<div id="questionBox">
+    <h3 id="question"></h3>
+    <div id="options"></div>
+    <button onclick="submitAnswer()">Submit</button>
+</div>
+<h2 id="result"></h2>
+
+<script>
+const questions = [
+    {q:"What is a computer?", options:["Machine","Animal","Plant","Vehicle"], answer:0},
+    {q:"CPU stands for?", options:["Central Processing Unit","Control Unit","Computer Unit","Central Print Unit"], answer:0},
+    {q:"Keyboard is?", options:["Input","Output","Storage","CPU"], answer:0},
+    {q:"Monitor is?", options:["Output","Input","CPU","Storage"], answer:0},
+    {q:"Mouse is?", options:["Input","Output","CPU","Storage"], answer:0},
+    {q:"Printer is?", options:["Output","Input","CPU","Storage"], answer:0},
+    {q:"Full form of RAM?", options:["Random Access Memory","Read Access Memory","Run Access Memory","Real Access Memory"], answer:0},
+    {q:"Full form of ROM?", options:["Read Only Memory","Run Only Memory","Random Only Memory","Read Open Memory"], answer:0},
+    {q:"CPU is brain of computer?", options:["True","False"], answer:0},
+    {q:"Scanner is input device?", options:["True","False"], answer:0},
+    {q:"Speaker is output device?", options:["True","False"], answer:0},
+    {q:"ALU performs calculations?", options:["True","False"], answer:0},
+    {q:"Hard disk is storage?", options:["True","False"], answer:0},
+    {q:"Input means data entering?", options:["True","False"], answer:0},
+    {q:"Output means result?", options:["True","False"], answer:0},
+    {q:"CPU has CU and ALU?", options:["True","False"], answer:0},
+    {q:"Keyboard shows output?", options:["True","False"], answer:1},
+    {q:"Monitor takes input?", options:["True","False"], answer:1},
+    {q:"UPS gives backup power?", options:["True","False"], answer:0},
+    {q:"Full form of USB?", options:["Universal Serial Bus","Unique System Bus","Universal System Box","Ultra Serial Bus"], answer:0},
+    {q:"Full form of GUI?", options:["Graphical User Interface","General User Interface","Graph User Input","Graphic Unit Interface"], answer:0},
+    {q:"Which is processing device?", options:["CPU","Mouse","Keyboard","Printer"], answer:0},
+    {q:"Which is output device?", options:["Monitor","Mouse","Scanner","Keyboard"], answer:0},
+    {q:"Which is input device?", options:["Keyboard","Printer","Speaker","Monitor"], answer:0},
+    {q:"Which stores data?", options:["Hard Disk","CPU","Monitor","Mouse"], answer:0},
+    {q:"Full form of IT?", options:["Information Technology","Input Technology","Internal Tech","Internet Tech"], answer:0},
+    {q:"Binary means?", options:["0 and 1","1 and 2","2 and 3","3 and 4"], answer:0},
+    {q:"Computer works on?", options:["Input-Process-Output","Process-Input-Output","Output-Input","None"], answer:0},
+    {q:"Software is physical?", options:["True","False"], answer:1},
+    {q:"Hardware is physical?", options:["True","False"], answer:0}
+];
+
+let current = 0;
+let correctCount = 0;
+let selected = -1;
+
+const puzzle = document.getElementById('puzzle');
+for(let i=0;i<25;i++){
+    let div=document.createElement('div');
+    div.className='piece';
+    div.style.backgroundPosition = `${- (i%5)*60}px ${- Math.floor(i/5)*60}px`;
+    puzzle.appendChild(div);
+}
+
+function loadQuestion(){
+    if(current>=questions.length){
+        document.getElementById('result').innerText = "Game Over! Correct: "+correctCount;
+        return;
+    }
+    let q=questions[current];
+    document.getElementById('question').innerText=q.q;
+    let optHTML='';
+    q.options.forEach((opt,i)=>{
+        optHTML+=`<button onclick="select(${i})">${opt}</button>`;
+    });
+    document.getElementById('options').innerHTML=optHTML;
+}
+
+function select(i){ selected=i; }
+
+function submitAnswer(){
+    if(selected===questions[current].answer){
+        document.getElementsByClassName('piece')[correctCount].style.opacity=1;
+        correctCount++;
+    } else {
+        alert("Wrong Answer! Game restarting...");
+        location.reload();
+    }
+    current++;
+    selected=-1;
+    loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
